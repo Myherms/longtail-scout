@@ -93,7 +93,7 @@ def main() -> int:
         evaluate(v, cfg)
         (passed if v.passed else rejected).append(v.as_dict())
         tag = "PASS" if v.passed else "REJECT"
-        print(f"      [{i}/{len(candidates)}] {v.symbol.upper():10s} {tag:5s} skor={v.score:.2f}", flush=True)
+        print(f"      [{i}/{len(candidates)}] {v.symbol.upper():10s} {tag:6s} score={v.score:.2f}", flush=True)
 
     passed.sort(key=lambda c: c["score"], reverse=True)
     rejected.sort(key=lambda c: -(c["market_cap"] or 0))
