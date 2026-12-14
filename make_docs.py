@@ -143,6 +143,44 @@ def slide_rules(data):
     return img
 
 
+def slide_intro():
+    img, d = canvas("LongTail Scout", "a Solana long-tail research agent, built for the Coingecko Long Tail hackathon")
+    bullets = [
+        ("The problem", "21,000+ coins exist. The ones worth watching are not the top 100, and the ones that look cheap are often unshippable."),
+        ("The job", "Screen the long tail every day, verify each mint onchain, and write a brief that keeps its reasons."),
+        ("The rule", "No figure is estimated. If data is missing the brief says so, it does not fill the gap."),
+    ]
+    y = 140
+    for head, body in bullets:
+        d.text((60, y), head, font=F_HEAD, fill=ACCENT)
+        y += 42
+        for line in wrap(d, body, F_BODY, W - 160):
+            d.text((60, y), line, font=F_BODY, fill=INK)
+            y += 32
+        y += 26
+    return img
+
+
+def slide_pipeline(data):
+    img, d = canvas("How it works", "Coingecko decides the universe, Solana decides what survives")
+    steps = [
+        ("1  Universe", "GET /coins/markets?category=solana-ecosystem from Coingecko: price, market cap, 24h volume, 7d change."),
+        ("2  Long tail", "Keep $750K to $60M market cap, drop anything under $120K daily volume or under 2% volume to market cap."),
+        ("3  Mint", "Resolve each coin to its Solana mint through Coingecko platforms data."),
+        ("4  Onchain", "Solana JSON-RPC: mint authority, freeze authority, top-10 holder share."),
+        ("5  Output", "Markdown brief, JSON record, static dashboard. Rejections keep their reasons."),
+    ]
+    y = 130
+    for head, body in steps:
+        d.text((60, y), head, font=F_HEAD, fill=ACCENT)
+        y += 38
+        for line in wrap(d, body, F_BODY, W - 160):
+            d.text((60, y), line, font=F_BODY, fill=INK)
+            y += 30
+        y += 16
+    return img
+
+
 def main():
     brief = sorted(glob.glob(str(BASE / "out" / "brief-*.json")))[-1]
     data = json.loads(Path(brief).read_text())
@@ -150,20 +188,23 @@ def main():
     run_text = run_path.read_text() if run_path.exists() else "run.txt belum ada"
 
     slides = [
+        slide_intro(),
+        slide_pipeline(data),
         slide_terminal(run_text),
         slide_brief(data),
         slide_rules(data),
     ]
-    names = ["terminal.png", "brief.png", "rules.png"]
+    names = ["intro.png", "pipeline.png", "terminal.png", "brief.png", "rules.png"]
     for img, name in zip(slides, names):
         img.save(DOCS / name)
         print("saved", DOCS / name)
 
-    # video: 5 detik per slide, 16:9, h264
+    # video: 13 detik per slide (intro/pipeline) dan 12 detik sisanya, total ~60 detik
+    durations = [13, 13, 12, 12, 12]
     listfile = DOCS / "slides.txt"
     with open(listfile, "w") as f:
-        for name in names:
-            f.write(f"file '{DOCS / name}'\nduration 5\n")
+        for name, dur in zip(names, durations):
+            f.write(f"file '{DOCS / name}'\nduration {dur}\n")
         f.write(f"file '{DOCS / names[-1]}'\n")
 
     out = DOCS / "longtail-scout-demo.mp4"

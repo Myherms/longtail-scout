@@ -1,7 +1,11 @@
+file '/home/hermes/longtail-scout/docs/intro.png'
+duration 13
+file '/home/hermes/longtail-scout/docs/pipeline.png'
+duration 13
 file '/home/hermes/longtail-scout/docs/terminal.png'
-duration 5
+duration 12
 file '/home/hermes/longtail-scout/docs/brief.png'
-duration 5
+duration 12
 file '/home/hermes/longtail-scout/docs/rules.png'
-duration 5
+duration 12
 file '/home/hermes/longtail-scout/docs/rules.png'
