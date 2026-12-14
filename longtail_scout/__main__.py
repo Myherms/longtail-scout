@@ -46,12 +46,12 @@ def main() -> int:
     cg = CoinGecko(cfg.coingecko_base, cfg.request_pause, cache_dir=str(Path(args.out) / ".cgcache"))
     sol = Solana(cfg.solana_rpc)
 
-    print(f"[1/4] membaca universe Solana dari CoinGecko ({cfg.coingecko_base})", flush=True)
+    print(f"[1/4] reading the Solana universe from Coingecko ({cfg.coingecko_base})", flush=True)
     rows = cg.solana_markets(pages=5)
     if not rows:
-        print("universe kosong, CoinGecko tidak mengembalikan data", file=sys.stderr)
+        print("empty universe: Coingecko returned no rows", file=sys.stderr)
         return 2
-    print(f"      {len(rows)} koin terbaca", flush=True)
+    print(f"      {len(rows)} coins read", flush=True)
 
     if args.coin:
         wanted = set(args.coin)
@@ -61,7 +61,7 @@ def main() -> int:
             if cfg.min_market_cap <= float(r.get("market_cap") or 0) <= cfg.max_market_cap]
     tail.sort(key=lambda r: float(r.get("market_cap") or 0))
     candidates = tail[:limit]
-    print(f"[2/4] {len(tail)} koin masuk rentang long tail, memeriksa {len(candidates)}", flush=True)
+    print(f"[2/4] {len(tail)} coins fall inside the long tail band, checking {len(candidates)} onchain", flush=True)
 
     passed: list[dict] = []
     rejected: list[dict] = []
@@ -92,7 +92,7 @@ def main() -> int:
 
         evaluate(v, cfg)
         (passed if v.passed else rejected).append(v.as_dict())
-        tag = "LOLOS" if v.passed else "tolak"
+        tag = "PASS" if v.passed else "REJECT"
         print(f"      [{i}/{len(candidates)}] {v.symbol.upper():10s} {tag:5s} skor={v.score:.2f}", flush=True)
 
     passed.sort(key=lambda c: c["score"], reverse=True)
@@ -114,8 +114,8 @@ def main() -> int:
         },
     }
     files = write_outputs(Path(args.out), passed, rejected, meta)
-    print(f"[3/4] brief ditulis: {files['markdown']}")
-    print(f"[4/4] dashboard: {files['html']}")
+    print(f"[3/4] brief written: {files['markdown']}")
+    print(f"[4/4] dashboard written: {files['html']}")
     print(json.dumps({"passed": len(passed), "rejected": len(rejected), "checked": checked}))
     return 0
 
