@@ -2,10 +2,10 @@
  "meta": {
   "date": "2026-12-14",
   "universe": 500,
-  "scanned": 4,
+  "scanned": 3,
   "floor": 750000.0,
   "ceiling": 60000000.0,
-  "onchain_checked": 4,
+  "onchain_checked": 3,
   "rules": {
    "min_market_cap": 750000.0,
    "max_market_cap": 60000000.0,
@@ -43,37 +43,6 @@
   }
  ],
  "rejected": [
-  {
-   "coin_id": "ishares-total-return-active-etf-ondo-tokenized",
-   "symbol": "brtron",
-   "name": "iShares Total Return Active ETF (Ondo Tokenized)",
-   "price": 49.0,
-   "market_cap": 2592940.0,
-   "volume_24h": 0.0,
-   "vol_mcap": 0.0,
-   "change_24h": null,
-   "change_7d": -0.382,
-   "mint": "gPwmyo4BM4qgYYCTVgA4eJmzsnYNVMUJYBecYkCondo",
-   "checks": {
-    "vol_mcap": 0.0,
-    "ath_change_percentage": -9.40584,
-    "exists": true,
-    "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
-    "freeze_authority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
-    "supply": "0",
-    "decimals": 9,
-    "owner_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
-    "holders_error": "RPC gagal getTokenLargestAccounts: HTTP Error 429: Too Many Requests"
-   },
-   "flags": [
-    "volume 24 jam $0 di bawah $120,000",
-    "volume/kapitalisasi 0.000 di bawah 0.02",
-    "mint authority masih aktif, supply bisa ditambah",
-    "freeze authority masih aktif, holder bisa dibekukan"
-   ],
-   "score": 0.471,
-   "passed": false
-  },
   {
    "coin_id": "ac-milan-fan-token",
    "symbol": "acm",
