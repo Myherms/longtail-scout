@@ -2,6 +2,19 @@
 import os
 from dataclasses import dataclass
 
+KEY_FILE = os.path.expanduser("~/.hermes/secrets/coingecko_api.txt")
+
+
+def _has_key() -> bool:
+    return bool(os.getenv("COINGECKO_API_KEY")) or os.path.exists(KEY_FILE)
+
+
+def _default_base() -> str:
+    """Use the Pro API when a hackathon key is available, the public one otherwise."""
+    if os.getenv("LTS_CG_BASE"):
+        return os.getenv("LTS_CG_BASE")
+    return "https://pro-api.coingecko.com/api/v3" if _has_key() else "https://api.coingecko.com/api/v3"
+
 
 @dataclass(frozen=True)
 class Config:
@@ -12,11 +25,11 @@ class Config:
     min_vol_mcap: float = float(os.getenv("LTS_MIN_VOL_MCAP", 0.02))
     max_top10_share: float = float(os.getenv("LTS_MAX_TOP10", 0.72))
     scan_limit: int = int(os.getenv("LTS_SCAN_LIMIT", 24))
-    coingecko_base: str = os.getenv("LTS_CG_BASE", "https://api.coingecko.com/api/v3")
+    coingecko_base: str = _default_base()
     solana_rpc: str = os.getenv("LTS_SOLANA_RPC", "https://api.mainnet-beta.solana.com")
     telegram_token: str = os.getenv("LTS_TELEGRAM_TOKEN", "")
     telegram_chat: str = os.getenv("LTS_TELEGRAM_CHAT", "")
-    request_pause: float = float(os.getenv("LTS_PAUSE", 6.0))
+    request_pause: float = float(os.getenv("LTS_PAUSE", 1.5 if _has_key() else 6.0))
 
 
 def load() -> Config:

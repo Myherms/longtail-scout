@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import time
 import urllib.error
 import urllib.request
@@ -15,10 +16,36 @@ class ApiError(RuntimeError):
     pass
 
 
+KEY_FILE = Path(os.path.expanduser("~/.hermes/secrets/coingecko_api.txt"))
+
+
+def api_key() -> str:
+    """Read the optional Coingecko key from the environment or the secret file."""
+    key = os.getenv("COINGECKO_API_KEY", "").strip()
+    if key:
+        return key
+    try:
+        return KEY_FILE.read_text().strip()
+    except OSError:
+        return ""
+
+
+def _auth_headers(url: str) -> dict:
+    key = api_key()
+    if not key:
+        return {}
+    if "pro-api.coingecko.com" in url:
+        return {"x-cg-pro-api-key": key}
+    if "api.coingecko.com" in url:
+        return {"x-cg-demo-api-key": key}
+    return {}
+
+
 def _get(url: str, timeout: int = 30, retries: int = 3) -> dict:
     last = None
     for attempt in range(retries):
-        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+        headers = {"User-Agent": UA, "Accept": "application/json", **_auth_headers(url)}
+        req = urllib.request.Request(url, headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.loads(r.read().decode() or "{}")

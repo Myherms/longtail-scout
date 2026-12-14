@@ -1,0 +1,17 @@
+file '/home/hermes/longtail-scout/docs/bs_01.png'
+duration 12
+file '/home/hermes/longtail-scout/docs/bs_02.png'
+duration 13
+file '/home/hermes/longtail-scout/docs/bs_03.png'
+duration 14
+file '/home/hermes/longtail-scout/docs/bs_04.png'
+duration 12
+file '/home/hermes/longtail-scout/docs/bs_05.png'
+duration 13
+file '/home/hermes/longtail-scout/docs/bs_06.png'
+duration 14
+file '/home/hermes/longtail-scout/docs/bs_07.png'
+duration 13
+file '/home/hermes/longtail-scout/docs/bs_08.png'
+duration 13
+file '/home/hermes/longtail-scout/docs/bs_08.png'
