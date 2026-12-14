@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Buat screenshot (PNG) dan video demo dari output nyata LongTail Scout.
+"""Build screenshots (PNG) and the demo video from real LongTail Scout output.
 
-Sumber: out/brief-*.json (data asli) dan docs/run.txt (log eksekusi asli).
-Tidak ada angka yang dikarang: semua teks diambil dari berkas hasil run.
+Source: out/brief-*.json (real data) and docs/run.txt (real execution log).
+No figure is invented: every slide is drawn from the run artifacts.
 """
 import glob
 import json
@@ -185,7 +185,7 @@ def main():
     brief = sorted(glob.glob(str(BASE / "out" / "brief-*.json")))[-1]
     data = json.loads(Path(brief).read_text())
     run_path = DOCS / "run.txt"
-    run_text = run_path.read_text() if run_path.exists() else "run.txt belum ada"
+    run_text = run_path.read_text() if run_path.exists() else "run.txt not found yet"
 
     slides = [
         slide_intro(),

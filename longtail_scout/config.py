@@ -1,11 +1,11 @@
-"""Konfigurasi LongTail Scout (tanpa dependensi eksternal)."""
+"""LongTail Scout configuration (no external dependencies)."""
 import os
 from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
 class Config:
-    # Long tail = di luar token besar, tapi bukan mikro-kapital yang pasti rugi
+    # Long tail = outside the large caps, but not micro caps that are unshippable
     min_market_cap: float = float(os.getenv("LTS_MIN_MCAP", 750_000))
     max_market_cap: float = float(os.getenv("LTS_MAX_MCAP", 60_000_000))
     min_volume_24h: float = float(os.getenv("LTS_MIN_VOLUME", 120_000))
@@ -20,8 +20,8 @@ class Config:
 
 
 def load() -> Config:
-    """RPC: hanya pakai kunci Helius kalau formatnya benar (UUID). File helius_account.txt
-    berisi kredensial akun, bukan API key, jadi JANGAN dipakai langsung."""
+    """RPC: only use a Helius key when the file really holds one (UUID format).
+    helius_account.txt holds account credentials, not an API key, so never use it raw."""
     import re
 
     rpc = os.getenv("LTS_SOLANA_RPC", "")

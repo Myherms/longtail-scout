@@ -1,4 +1,4 @@
-"""Klien tipis untuk CoinGecko API dan Solana JSON-RPC (stdlib saja)."""
+"""Thin clients for the CoinGecko API and Solana JSON-RPC (stdlib only)."""
 from __future__ import annotations
 
 import hashlib
@@ -48,7 +48,7 @@ class CoinGecko:
         return self.cache_dir / f"{key}.json"  # type: ignore[union-attr]
 
     def _call(self, path: str) -> dict:
-        """Baca dari cache kalau masih segar, supaya kuota API tidak terbuang."""
+        """Read from cache while it is fresh, so API quota is not burned on reruns."""
         if self.cache_dir:
             p = self._cache_path(path)
             if p.exists() and (time.time() - p.stat().st_mtime) < self.ttl:
@@ -62,7 +62,7 @@ class CoinGecko:
         return data
 
     def solana_markets(self, pages: int = 5, per_page: int = 100, order: str = "market_cap_desc") -> list[dict]:
-        """Koin kategori Solana urut kapitalisasi menurun; penyaringan rentang dilakukan lokal."""
+        """Solana-category coins in market cap descending order; band filtering is local."""
         out: list[dict] = []
         for page in range(1, pages + 1):
             rows = self._call(

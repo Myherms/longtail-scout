@@ -66,8 +66,8 @@
     "holders_error": "RPC gagal getTokenLargestAccounts: HTTP Error 429: Too Many Requests"
    },
    "flags": [
-    "mint authority masih aktif, supply bisa ditambah",
-    "freeze authority masih aktif, holder bisa dibekukan"
+    "mint authority still live, supply can be increased",
+    "freeze authority still live, holders can be frozen"
    ],
    "score": 0.901,
    "passed": false
@@ -95,8 +95,8 @@
     "holders_error": "RPC gagal getTokenLargestAccounts: HTTP Error 429: Too Many Requests"
    },
    "flags": [
-    "volume 24 jam $29,518 di bawah $120,000",
-    "volume/kapitalisasi 0.011 di bawah 0.02"
+    "24h volume $29,518 below $120,000",
+    "volume to market cap 0.011 below 0.02"
    ],
    "score": 0.417,
    "passed": false

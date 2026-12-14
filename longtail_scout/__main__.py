@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""LongTail Scout: agen riset Solana long tail berbasis data CoinGecko + state onchain Solana.
+"""LongTail Scout: a Solana long-tail research agent built on CoinGecko data and Solana state.
 
-Alur: ambil universe kategori solana-ecosystem -> saring ekor panjang -> ambil mint dari
-CoinGecko -> cek mint & konsentrasi holder di Solana -> skor -> brief markdown + json + dashboard.
+Flow: read the solana-ecosystem universe -> keep the long tail -> resolve mints through
+CoinGecko -> check mint and holder concentration on Solana -> score -> brief, JSON, dashboard.
 """
 from __future__ import annotations
 
@@ -36,9 +36,9 @@ def build_verdict(row: dict, mint: str | None) -> Verdict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="LongTail Scout")
-    ap.add_argument("--scan", type=int, default=None, help="jumlah kandidat yang diperiksa onchain")
-    ap.add_argument("--out", default="out", help="folder keluaran")
-    ap.add_argument("--coin", action="append", default=None, help="paksa coin id tertentu (debug)")
+    ap.add_argument("--scan", type=int, default=None, help="how many candidates to verify onchain")
+    ap.add_argument("--out", default="out", help="output folder")
+    ap.add_argument("--coin", action="append", default=None, help="force specific coin ids (debug)")
     args = ap.parse_args()
 
     cfg = load()

@@ -1,8 +1,8 @@
-"""Aturan penyaringan dan skor LongTail Scout.
+"""Screening rules and scoring for LongTail Scout.
 
-Setiap aturan menghasilkan flag yang bisa dibuktikan dari data mentah:
-angka CoinGecko (kapitalisasi, volume, perubahan harga) atau state mint di Solana.
-Tidak ada angka yang ditebak: kalau data tidak ada, aturan dilewati dengan alasan.
+Every rule produces a flag that can be proven from raw data: a CoinGecko figure
+(market cap, volume, price change) or Solana mint state. Nothing is estimated: when
+data is missing the rule is skipped and says so.
 """
 from __future__ import annotations
 
@@ -51,16 +51,16 @@ def vol_mcap(volume_24h: float, market_cap: float) -> float | None:
 
 
 def score_of(v: Verdict) -> float:
-    """Skor 0..1 dari sinyal yang terukur, bukan sentimen.
+    """Score 0..1 from measurable signals, not sentiment.
 
-    Bobot: likuiditas relatif (vol/mcap) 40%, momentum 7d yang wajar 30%,
-    risiko konsentrasi holder 20%, jarak dari puncak 10%.
+    Weights: relative liquidity (vol/mcap) 40%, sane 7d momentum 30%,
+    holder concentration risk 20%, distance from ATH 10%.
     """
     vm = v.checks.get("vol_mcap") or 0.0
-    vm_score = min(vm / 0.15, 1.0)                     # 15% kapitalisasi/hari sudah sehat
+    vm_score = min(vm / 0.15, 1.0)                     # 15% of market cap a day is healthy
 
     ch7 = v.change_7d if v.change_7d is not None else 0.0
-    if ch7 <= -35 or ch7 >= 120:                        # jatuh tajam atau sudah pump
+    if ch7 <= -35 or ch7 >= 120:                        # deep drawdown or already pumped
         momentum = 0.25
     elif 0 <= ch7 <= 45:
         momentum = 1.0
@@ -77,30 +77,30 @@ def score_of(v: Verdict) -> float:
 
 
 def evaluate(v: Verdict, cfg) -> Verdict:
-    """Terapkan aturan keras; yang gagal tidak masuk brief sebagai peluang."""
+    """Apply the hard rules; anything that fails does not enter the brief as an opportunity."""
     reasons: list[str] = []
 
     if v.market_cap < cfg.min_market_cap:
-        reasons.append(f"market cap ${v.market_cap:,.0f} di bawah lantai ${cfg.min_market_cap:,.0f}")
+        reasons.append(f"market cap ${v.market_cap:,.0f} below the ${cfg.min_market_cap:,.0f} floor")
     if v.market_cap > cfg.max_market_cap:
-        reasons.append(f"market cap ${v.market_cap:,.0f} di atas batas ${cfg.max_market_cap:,.0f}")
+        reasons.append(f"market cap ${v.market_cap:,.0f} above the ${cfg.max_market_cap:,.0f} ceiling")
     if v.volume_24h < cfg.min_volume_24h:
-        reasons.append(f"volume 24 jam ${v.volume_24h:,.0f} di bawah ${cfg.min_volume_24h:,.0f}")
+        reasons.append(f"24h volume ${v.volume_24h:,.0f} below ${cfg.min_volume_24h:,.0f}")
 
     vm = v.checks.get("vol_mcap")
     if vm is not None and vm < cfg.min_vol_mcap:
-        reasons.append(f"volume/kapitalisasi {vm:.3f} di bawah {cfg.min_vol_mcap}")
+        reasons.append(f"volume to market cap {vm:.3f} below {cfg.min_vol_mcap}")
 
     if v.checks.get("mint_authority"):
-        reasons.append("mint authority masih aktif, supply bisa ditambah")
+        reasons.append("mint authority still live, supply can be increased")
     if v.checks.get("freeze_authority"):
-        reasons.append("freeze authority masih aktif, holder bisa dibekukan")
+        reasons.append("freeze authority still live, holders can be frozen")
     if v.checks.get("exists") is False:
-        reasons.append("mint tidak ditemukan di Solana mainnet")
+        reasons.append("mint not found on Solana mainnet")
 
     top10 = v.checks.get("top10_share")
     if top10 is not None and top10 > cfg.max_top10_share:
-        reasons.append(f"top 10 holder memegang {top10:.0%} supply")
+        reasons.append(f"top 10 holders hold {top10:.0%} of supply")
 
     v.flags = reasons
     v.score = score_of(v)

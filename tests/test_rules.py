@@ -1,4 +1,4 @@
-"""Unit tests untuk aturan LongTail Scout. Jalankan: python3 -m unittest discover -s tests"""
+"""Unit tests for the LongTail Scout rules. Run: python3 -m unittest discover -s tests"""
 import sys
 import unittest
 from pathlib import Path
@@ -37,7 +37,7 @@ class TestRules(unittest.TestCase):
     def test_market_cap_floor(self):
         v = evaluate(make(market_cap=400_000, checks={"vol_mcap": 1.2}), self.cfg)
         self.assertFalse(v.passed)
-        self.assertTrue(any("di bawah lantai" in f for f in v.flags))
+        self.assertTrue(any("below the" in f for f in v.flags))
 
     def test_live_mint_authority_rejects(self):
         v = evaluate(make(checks={"vol_mcap": 0.1, "mint_authority": "ABC"}), self.cfg)
@@ -51,7 +51,7 @@ class TestRules(unittest.TestCase):
     def test_missing_mint_rejects(self):
         v = evaluate(make(checks={"vol_mcap": 0.1, "exists": False}), self.cfg)
         self.assertFalse(v.passed)
-        self.assertTrue(any("tidak ditemukan" in f for f in v.flags))
+        self.assertTrue(any("not found" in f for f in v.flags))
 
     def test_concentration_rejects(self):
         v = evaluate(make(checks={"vol_mcap": 0.1, "top10_share": 0.9}), self.cfg)
@@ -64,7 +64,7 @@ class TestRules(unittest.TestCase):
 
     def test_unknown_holder_data_does_not_pass_silently(self):
         v = evaluate(make(checks={"vol_mcap": 0.1, "top10_share": None}), self.cfg)
-        self.assertTrue(v.passed)          # tidak dihukum untuk data yang tidak tersedia
+        self.assertTrue(v.passed)          # not punished for data that is unavailable
         self.assertIsNone(v.checks["top10_share"])
 
 
