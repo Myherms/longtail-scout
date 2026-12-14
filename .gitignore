@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+out/.cgcache/
+out/*.json.tmp
+.venv/
+venv/
+*.log

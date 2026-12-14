@@ -1,0 +1,40 @@
+"""Konfigurasi LongTail Scout (tanpa dependensi eksternal)."""
+import os
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Config:
+    # Long tail = di luar token besar, tapi bukan mikro-kapital yang pasti rugi
+    min_market_cap: float = float(os.getenv("LTS_MIN_MCAP", 750_000))
+    max_market_cap: float = float(os.getenv("LTS_MAX_MCAP", 60_000_000))
+    min_volume_24h: float = float(os.getenv("LTS_MIN_VOLUME", 120_000))
+    min_vol_mcap: float = float(os.getenv("LTS_MIN_VOL_MCAP", 0.02))
+    max_top10_share: float = float(os.getenv("LTS_MAX_TOP10", 0.72))
+    scan_limit: int = int(os.getenv("LTS_SCAN_LIMIT", 24))
+    coingecko_base: str = os.getenv("LTS_CG_BASE", "https://api.coingecko.com/api/v3")
+    solana_rpc: str = os.getenv("LTS_SOLANA_RPC", "https://api.mainnet-beta.solana.com")
+    telegram_token: str = os.getenv("LTS_TELEGRAM_TOKEN", "")
+    telegram_chat: str = os.getenv("LTS_TELEGRAM_CHAT", "")
+    request_pause: float = float(os.getenv("LTS_PAUSE", 6.0))
+
+
+def load() -> Config:
+    """RPC: hanya pakai kunci Helius kalau formatnya benar (UUID). File helius_account.txt
+    berisi kredensial akun, bukan API key, jadi JANGAN dipakai langsung."""
+    import re
+
+    rpc = os.getenv("LTS_SOLANA_RPC", "")
+    if not rpc:
+        key_path = os.path.expanduser("~/.hermes/secrets/helius_account.txt")
+        key = ""
+        try:
+            first = open(key_path).readline().strip()
+            if re.fullmatch(r"[0-9a-fA-F-]{36}", first):
+                key = first
+        except OSError:
+            key = ""
+        rpc = (f"https://mainnet.helius-rpc.com/?api-key={key}" if key
+               else "https://api.mainnet-beta.solana.com")
+    cfg = Config()
+    return Config(solana_rpc=rpc) if rpc != cfg.solana_rpc else cfg

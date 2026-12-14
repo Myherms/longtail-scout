@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LongTail Scout · 2026-12-14</title>
+<style>
+ :root{--bg:#0b0f0d;--panel:#111815;--ink:#dbe6d8;--muted:#7f8f84;--ok:#7fd18a;--bad:#c76b5a;--line:#1d2a24}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+ header{padding:22px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+ h1{font-size:17px;margin:0;letter-spacing:.5px}
+ .meta{color:var(--muted);font-size:12px}
+ .wrap{padding:18px 24px}
+ .cards{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+ .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 16px;min-width:150px}
+ .card b{display:block;font-size:20px;margin-top:4px}
+ table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+ th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+ th{color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+ tr.ok td:first-child{border-left:3px solid var(--ok)}
+ tr.no td:first-child{border-left:3px solid var(--bad);opacity:.75}
+ .sub{color:var(--muted);font-size:11px}
+ .flags{color:var(--bad);font-size:11px;max-width:340px}
+ footer{color:var(--muted);font-size:11px;padding:16px 24px 40px}
+</style></head>
+<body>
+<header>
+  <div><h1>LongTail Scout</h1><div class="meta">Solana long tail, screened onchain · 2026-12-14</div></div>
+  <div class="meta">Data: CoinGecko API · Onchain: Solana RPC</div>
+</header>
+<div class="wrap">
+  <div class="cards">
+    <div class="card">Scanned<b>4</b></div>
+    <div class="card">Passed<b>1</b></div>
+    <div class="card">Rejected<b>3</b></div>
+    <div class="card">Mints checked<b>4</b></div>
+  </div>
+  <table>
+    <thead><tr><th>Token</th><th>Mcap</th><th>Vol 24h</th><th>Vol/Mcap</th><th>24h</th><th>7d</th><th>Top10</th><th>Score</th><th>Why rejected</th></tr></thead>
+    <tbody><tr class='ok'><td><b>FWOG</b><div class='sub'>Fwog</div></td><td>$2.57M</td><td>$1.09M</td><td>0.426</td><td>-0.2%</td><td>-0.1%</td><td>n/a</td><td>0.78</td><td class='flags'></td></tr><tr class='no'><td><b>BRTRON</b><div class='sub'>iShares Total Return Active ETF (Ondo Tokenized)</div></td><td>$2.59M</td><td>$0</td><td>0.000</td><td>n/a</td><td>-0.4%</td><td>n/a</td><td>0.47</td><td class='flags'>volume 24 jam $0 di bawah $120,000; volume/kapitalisasi 0.000 di bawah 0.02; mint authority masih aktif, supply bisa ditambah; freeze authority masih aktif, hol</td></tr><tr class='no'><td><b>ACM</b><div class='sub'>AC Milan Fan Token</div></td><td>$2.59M</td><td>$1.24M</td><td>0.479</td><td>-1.8%</td><td>+2.2%</td><td>n/a</td><td>0.90</td><td class='flags'>mint authority masih aktif, supply bisa ditambah; freeze authority masih aktif, holder bisa dibekukan</td></tr><tr class='no'><td><b>DREAMS</b><div class='sub'>Daydreams</div></td><td>$2.57M</td><td>$30K</td><td>0.011</td><td>-0.4%</td><td>-4.1%</td><td>n/a</td><td>0.42</td><td class='flags'>volume 24 jam $29,518 di bawah $120,000; volume/kapitalisasi 0.011 di bawah 0.02</td></tr></tbody>
+  </table>
+</div>
+<footer>Rules: market cap and volume floor, volume to market cap ratio, live mint and freeze authority, holder concentration.
+Nothing here is investment advice. Figures refresh at each run; the JSON beside this page holds the raw values.</footer>
+</body></html>
